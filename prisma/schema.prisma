@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String?
+  createdAt DateTime @default(now())
+}
+
+model Appointment {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  date         DateTime
+  message      String?
+  status       String   @default("PENDING")
+  createdAt    DateTime @default(now())
+}
+
+model Project {
+  id                 String   @id @default(cuid())
+  name               String
+  clientTrackingSlug String   @unique
+  status             String   @default("IN_PROGRESS")
+
+  // Stages: Design, Dev, SEO, Performance, Security, Delivery, Support
+  designEstimated     Int      @default(0)
+  designWorked        Int      @default(0)
+  devEstimated        Int      @default(0)
+  devWorked           Int      @default(0)
+  seoEstimated        Int      @default(0)
+  seoWorked           Int      @default(0)
+  perfEstimated       Int      @default(0)
+  perfWorked          Int      @default(0)
+  securityEstimated   Int      @default(0)
+  securityWorked      Int      @default(0)
+  deliveryEstimated   Int      @default(0)
+  deliveryWorked      Int      @default(0)
+  supportEstimated    Int      @default(0)
+  supportWorked       Int      @default(0)
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
