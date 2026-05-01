@@ -2,6 +2,7 @@
 
 import { prisma } from "./prisma";
 import { revalidatePath } from "next/cache";
+import { Lead, Appointment, Project } from "@prisma/client";
 
 export async function createLead(data: { name: string; email: string; message: string }) {
   try {
@@ -27,25 +28,25 @@ export async function createAppointment(data: { name: string; email: string; dat
   }
 }
 
-export async function getLeads() {
+export async function getLeads(): Promise<Lead[]> {
   return await prisma.lead.findMany({
     orderBy: { createdAt: "desc" },
   });
 }
 
-export async function getAppointments() {
+export async function getAppointments(): Promise<Appointment[]> {
   return await prisma.appointment.findMany({
     orderBy: { date: "asc" },
   });
 }
 
-export async function getProjects() {
+export async function getProjects(): Promise<Project[]> {
   return await prisma.project.findMany({
     orderBy: { updatedAt: "desc" },
   });
 }
 
-export async function getProjectBySlug(slug: string) {
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
   return await prisma.project.findUnique({
     where: { clientTrackingSlug: slug },
   });
