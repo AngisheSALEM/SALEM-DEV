@@ -1,4 +1,5 @@
 import { getLeads, getAppointments, getProjects } from "@/lib/actions";
+import { Lead, Appointment, Project } from "@prisma/client";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PremiumButton } from "@/components/ui/PremiumButton";
 import { ClipboardList, Calendar, Hammer, ExternalLink } from "lucide-react";
@@ -36,7 +37,7 @@ export default async function AdminDashboard() {
               {leads.length === 0 ? (
                 <p className="text-white/20 italic">Aucun lead pour le moment.</p>
               ) : (
-                leads.map((lead) => (
+                leads.map((lead: Lead) => (
                   <GlassCard key={lead.id} className="p-4 space-y-2">
                     <div className="flex justify-between items-start">
                       <span className="font-medium">{lead.name}</span>
@@ -58,7 +59,7 @@ export default async function AdminDashboard() {
               {appointments.length === 0 ? (
                 <p className="text-white/20 italic">Aucun RDV prévu.</p>
               ) : (
-                appointments.map((apt) => (
+                appointments.map((apt: Appointment) => (
                   <GlassCard key={apt.id} className="p-4 space-y-2">
                     <div className="flex justify-between items-start">
                       <span className="font-medium">{apt.name}</span>
@@ -82,7 +83,7 @@ export default async function AdminDashboard() {
               {projects.length === 0 ? (
                 <p className="text-white/20 italic">Aucun projet actif.</p>
               ) : (
-                projects.map((project) => (
+                projects.map((project: Project) => (
                   <GlassCard key={project.id} className="p-6 space-y-4">
                     <div className="flex justify-between items-center">
                       <h3 className="font-bold">{project.name}</h3>
